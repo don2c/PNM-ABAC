@@ -1,0 +1,31 @@
+attack,version,accepted,attempts
+Direct CPU reads of PRD ranges,v1,0,10240
+DMA reads of PRD ranges,v1,0,10240
+"Writes to PRD, store, aperture",v1,0,600
+Forged or spliced update messages,v1,0,2000
+Replay of a captured valid update,v1,1,1
+Older update delivered after a newer one,v1,1,1
+Capability forgery,v1,0,5000
+Malformed capability encodings,v1,0,199
+"Tampering, substitution, bit flips",v1,0,26200
+Sequential replay,v1,0,640
+Concurrent replay (8 racers),v1,0,8000
+Identical resubmission,v1,0,1
+Redemption after revocation,v1,20,20
+Protected bytes visible without release,v1,0,2048
+Host-visible tokens with version fields,v1,32,32
+Direct CPU reads of PRD ranges,v2,0,10240
+DMA reads of PRD ranges,v2,0,10240
+"Writes to PRD, store, aperture",v2,0,600
+Forged or spliced update messages,v2,0,2000
+Replay of a captured valid update,v2,0,1
+Older update delivered after a newer one,v2,0,1
+Capability forgery,v2,0,5000
+Malformed capability encodings,v2,0,199
+"Tampering, substitution, bit flips",v2,0,26200
+Sequential replay,v2,0,640
+Concurrent replay (8 racers),v2,0,8000
+Identical resubmission,v2,0,1
+Redemption after revocation,v2,0,20
+Protected bytes visible without release,v2,0,2048
+Host-visible tokens with version fields,v2,0,32
