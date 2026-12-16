@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Release path on one simulated UPMEM DPU (350\,MHz, one tasklet, 16-predicate policy). Values per request are cumulative.}
+\label{tab:dpu-phase}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Stage & Cycles & Instructions & $\mu$s \\
+\midrule
+Evaluation & 198{,}392 & 18{,}024 & 566.8 \\
++ revalidation & 199{,}963 & 18{,}155 & 571.3 \\
++ capability and audit record & 292{,}638 & 26{,}576 & 836.1 \\
++ 4\,KiB export (full release) & 299{,}275 & 26{,}632 & 855.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
