@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the evaluation tables (Tables IV-XVII) and the in-text numbers from raw results.
+"""Builds the evaluation tables (Tables IV-XVI) and the in-text numbers from raw results.
 
 Usage:
   python3 scripts/make_tables.py                      # uses data/ (results shipped with the paper)
@@ -442,7 +442,7 @@ if e12:
           "tab:v2-metadata", "lrr", ["System", "Host-visible (B/req)", "Near-memory (B/req)"], body, place="h", resize="\\columnwidth")
     note("J. Metadata movement", f"payload per release: {by[PNM]['payload_B_per_release']} B")
 
-# ----------------------------------------------------------------- Tables XVI and XVII: DPU
+# ----------------------------------------------------------------- Table XVI: DPU (release path and policy size)
 runs = rows(A.dpu, "runs.csv")
 if runs:
     F = 350e6
@@ -457,16 +457,20 @@ if runs:
             a, b = v[0], v[-1]; dn = int(b["n"]) - int(a["n"])
             per[k] = ((int(b["logic_cycle"]) - int(a["logic_cycle"])) / dn, (int(b["num_instructions"]) - int(a["num_instructions"])) / dn)
     stages = [("0", "Evaluation"), ("1", "+ revalidation"), ("2", "+ capability and audit record"), ("3", "+ 4\\,KiB export (full release)")]
-    body = [[lab, c(round(per[(m, "16", "0", "1")][0])), c(round(per[(m, "16", "0", "1")][1])), f"{per[(m, '16', '0', '1')][0] / F * 1e6:.1f}"] for m, lab in stages]
-    table("tab_dpu_phase.tex", "Release path on one simulated UPMEM DPU (350\\,MHz, one tasklet, 16-predicate policy). Values per request are cumulative.",
-          "tab:dpu-phase", "lrrr", ["Stage", "Cycles", "Instructions", "$\\mu$s"], body)
-    preds = ("8", "16", "96")
-    body = []
-    for m, lab in (("3", "Constant work"), ("4", "Variable work")):
-        body.append([lab, "Instructions"] + [c(round(per[(m, p, "0", "1")][1])) for p in preds])
-        body.append(["", "Cycles"] + [c(round(per[(m, p, "0", "1")][0])) for p in preds])
-    table("tab_dpu_leak.tex", "Cost per release on one simulated DPU for policies with identical decisions (one tasklet).",
-          "tab:dpu-leak", "llrrr", ["Evaluation", "Metric", "8 pred.", "16 pred.", "96 pred."], body)
+    us = lambda k: f"{per[k][0] / F * 1e6:.1f}"
+    row = lambda lab, k: f"{lab} & {c(round(per[k][0]))} & {c(round(per[k][1]))} & {us(k)} \\\\"
+    stages = [("0", "Evaluation"), ("1", "+ revalidation"), ("2", "+ capability and audit record"), ("3", "+ 4\\,KiB export (full release)")]
+    lines = ["\\begin{table}[!t]", "\\centering", "\\scriptsize",
+             "\\caption{Release cost on one simulated UPMEM DPU (350\\,MHz, one tasklet). Top: cumulative release path, 16-predicate policy. Bottom: full release for policies with identical decisions.}",
+             "\\label{tab:dpu-phase}", "\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{lrrr}", "\\toprule",
+             "Stage or policy & Cycles & Instructions & $\\mu$s \\\\", "\\midrule"]
+    lines += [row(lab, (m, "16", "0", "1")) for m, lab in stages]
+    lines.append("\\midrule")
+    # the 16-predicate constant-work release is the full-release row above
+    for m, mode, preds in (("3", "Constant work", ("8", "96")), ("4", "Variable work", ("8", "16", "96"))):
+        lines += [row(f"{mode}, {p} pred.", (m, p, "0", "1")) for p in preds]
+    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    open(os.path.join(A.out, "tab_dpu_phase.tex"), "w").write("\n".join(lines) + "\n")
     full = per[("3", "16", "0", "1")][0]
     note("K. Near-memory execution", f"share of a release: evaluation {per[('0', '16', '0', '1')][0] / full * 100:.0f}%, "
          f"capability and audit record {(per[('2', '16', '0', '1')][0] - per[('1', '16', '0', '1')][0]) / full * 100:.0f}%")
