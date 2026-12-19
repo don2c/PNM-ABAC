@@ -1,0 +1,1 @@
+wrote /home/eboahen/pnmdpu/work/uPIMulator/golang/uPIMulator/benchmark/PNMABAC/data/w31.bin n=64 npred=16 real_ins=32 mode=3 grant=32 deny=16 stale=16 mram=344128B
