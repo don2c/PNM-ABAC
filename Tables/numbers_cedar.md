@@ -1,0 +1,98 @@
+# Cedar comparison: numbers
+
+- engine: Cedar 4.16.0
+- equivalence vs source interpreter: 2063 policies, 808757 evaluations, 0 mismatches, 0 false grants, 0 false denials
+- races A (CPU-resident): 120/120 stale
+- races A (Cedar 4.16.0): 120/120 stale
+- races C+ (PNM v2): 0/300 stale
+- races C+ (PNM v2) deferred: 0/300 stale
+- stress A (CPU-resident), clock moves no: 3672 stale of 8501232 releases, deadlocks 0, duplicates 0
+- stress A (CPU-resident), clock moves yes: 26721 stale of 3949339 releases, deadlocks 0, duplicates 0
+- stress A (Cedar 4.16.0), clock moves no: 5988 stale of 1733353 releases, deadlocks 0, duplicates 0
+- stress A (Cedar 4.16.0), clock moves yes: 44930 stale of 873571 releases, deadlocks 0, duplicates 0
+- stress C+ (PNM v2), clock moves no: 0 stale of 2547996 releases, deadlocks 0, duplicates 0
+- stress C+ (PNM v2), clock moves yes: 0 stale of 1355140 releases, deadlocks 0, duplicates 0
+- leak A (CPU-resident): mean |t| 8 vs 96 = 80.70, control = 5.58, Holm p = 1.6e-05 (10 pairs)
+- leak A (Cedar 4.16.0): mean |t| 8 vs 96 = 1391.39, control = 1.58, Holm p = 1.6e-05 (10 pairs)
+- leak C+ (PNM v2): mean |t| 8 vs 96 = 2.92, control = 3.09, Holm p = 0.68 (10 pairs)
+- latency fsync A (CPU-resident): median 2177.01 us, p99 3236.32 us (7990 releases)
+- latency fsync A (Cedar 4.16.0): median 2257.83 us, p99 9205.76 us (7990 releases)
+- latency fsync C+ (PNM v2): median 2257.20 us, p99 7012.26 us (7990 releases)
+- latency group A (CPU-resident): median 2351.35 us, p99 10732.24 us (7990 releases)
+- latency group A (Cedar 4.16.0): median 2557.97 us, p99 5289.09 us (7990 releases)
+- latency group C+ (PNM v2): median 2597.80 us, p99 6209.55 us (7990 releases)
+- latency nosync A (CPU-resident): median 1.41 us, p99 2.99 us (40920 releases)
+- latency nosync A (Cedar 4.16.0): median 16.69 us, p99 38.47 us (40920 releases)
+- latency nosync C+ (PNM v2): median 3.59 us, p99 7.26 us (40920 releases)
+- throughput nosync 1 thr A (CPU-resident): 657.296 +- 37.882 k req/s (10 runs)
+- throughput nosync 1 thr A (Cedar 4.16.0): 52.873 +- 4.196 k req/s (10 runs)
+- throughput nosync 1 thr C+ (PNM v2): 239.268 +- 6.645 k req/s (10 runs)
+- throughput nosync 1 thr Cedar vs PNM-ABAC: ratio 0.221, Holm p = 1.2e-17
+- throughput nosync 2 thr A (CPU-resident): 1172.519 +- 104.935 k req/s (10 runs)
+- throughput nosync 2 thr A (Cedar 4.16.0): 100.522 +- 4.843 k req/s (10 runs)
+- throughput nosync 2 thr C+ (PNM v2): 384.527 +- 31.850 k req/s (10 runs)
+- throughput nosync 2 thr Cedar vs PNM-ABAC: ratio 0.261, Holm p = 5.6e-08
+- throughput nosync 4 thr A (CPU-resident): 1955.830 +- 124.277 k req/s (10 runs)
+- throughput nosync 4 thr A (Cedar 4.16.0): 156.592 +- 13.356 k req/s (10 runs)
+- throughput nosync 4 thr C+ (PNM v2): 606.478 +- 64.140 k req/s (10 runs)
+- throughput nosync 4 thr Cedar vs PNM-ABAC: ratio 0.258, Holm p = 3.2e-07
+- throughput nosync 8 thr A (CPU-resident): 2555.421 +- 451.701 k req/s (10 runs)
+- throughput nosync 8 thr A (Cedar 4.16.0): 190.722 +- 33.244 k req/s (10 runs)
+- throughput nosync 8 thr C+ (PNM v2): 711.726 +- 120.589 k req/s (10 runs)
+- throughput nosync 8 thr Cedar vs PNM-ABAC: ratio 0.268, Holm p = 1.5e-05
+- throughput nosync 12 thr A (CPU-resident): 2586.878 +- 354.755 k req/s (10 runs)
+- throughput nosync 12 thr A (Cedar 4.16.0): 183.552 +- 25.578 k req/s (10 runs)
+- throughput nosync 12 thr C+ (PNM v2): 688.399 +- 106.215 k req/s (10 runs)
+- throughput nosync 12 thr Cedar vs PNM-ABAC: ratio 0.267, Holm p = 8.2e-06
+- throughput nosync 24 thr A (CPU-resident): 2276.695 +- 263.052 k req/s (10 runs)
+- throughput nosync 24 thr A (Cedar 4.16.0): 149.661 +- 20.881 k req/s (10 runs)
+- throughput nosync 24 thr C+ (PNM v2): 633.379 +- 75.937 k req/s (10 runs)
+- throughput nosync 24 thr Cedar vs PNM-ABAC: ratio 0.236, Holm p = 4.5e-07
+- throughput fsync 1 thr A (CPU-resident): 0.406 +- 0.043 k req/s (10 runs)
+- throughput fsync 1 thr A (Cedar 4.16.0): 0.374 +- 0.025 k req/s (10 runs)
+- throughput fsync 1 thr C+ (PNM v2): 0.400 +- 0.037 k req/s (10 runs)
+- throughput fsync 2 thr A (CPU-resident): 0.356 +- 0.031 k req/s (10 runs)
+- throughput fsync 2 thr A (Cedar 4.16.0): 0.351 +- 0.033 k req/s (10 runs)
+- throughput fsync 2 thr C+ (PNM v2): 0.372 +- 0.030 k req/s (10 runs)
+- throughput fsync 4 thr A (CPU-resident): 0.370 +- 0.031 k req/s (10 runs)
+- throughput fsync 4 thr A (Cedar 4.16.0): 0.389 +- 0.024 k req/s (10 runs)
+- throughput fsync 4 thr C+ (PNM v2): 0.368 +- 0.014 k req/s (10 runs)
+- throughput fsync 8 thr A (CPU-resident): 0.371 +- 0.024 k req/s (10 runs)
+- throughput fsync 8 thr A (Cedar 4.16.0): 0.343 +- 0.031 k req/s (10 runs)
+- throughput fsync 8 thr C+ (PNM v2): 0.358 +- 0.048 k req/s (10 runs)
+- throughput fsync 12 thr A (CPU-resident): 0.350 +- 0.035 k req/s (10 runs)
+- throughput fsync 12 thr A (Cedar 4.16.0): 0.361 +- 0.038 k req/s (10 runs)
+- throughput fsync 12 thr C+ (PNM v2): 0.374 +- 0.044 k req/s (10 runs)
+- throughput fsync 24 thr A (CPU-resident): 0.370 +- 0.034 k req/s (10 runs)
+- throughput fsync 24 thr A (Cedar 4.16.0): 0.395 +- 0.037 k req/s (10 runs)
+- throughput fsync 24 thr C+ (PNM v2): 0.369 +- 0.045 k req/s (10 runs)
+- throughput group 1 thr A (CPU-resident): 0.366 +- 0.046 k req/s (10 runs)
+- throughput group 1 thr A (Cedar 4.16.0): 0.355 +- 0.042 k req/s (10 runs)
+- throughput group 1 thr C+ (PNM v2): 0.388 +- 0.037 k req/s (10 runs)
+- throughput group 1 thr Cedar vs PNM-ABAC: ratio 0.915, Holm p = 0.81
+- throughput group 2 thr A (CPU-resident): 0.570 +- 0.050 k req/s (10 runs)
+- throughput group 2 thr A (Cedar 4.16.0): 0.382 +- 0.032 k req/s (10 runs)
+- throughput group 2 thr C+ (PNM v2): 0.472 +- 0.065 k req/s (10 runs)
+- throughput group 2 thr Cedar vs PNM-ABAC: ratio 0.808, Holm p = 0.084
+- throughput group 4 thr A (CPU-resident): 0.831 +- 0.060 k req/s (10 runs)
+- throughput group 4 thr A (Cedar 4.16.0): 0.755 +- 0.075 k req/s (10 runs)
+- throughput group 4 thr C+ (PNM v2): 0.737 +- 0.105 k req/s (10 runs)
+- throughput group 4 thr Cedar vs PNM-ABAC: ratio 1.025, Holm p = 1
+- throughput group 8 thr A (CPU-resident): 1.450 +- 0.140 k req/s (10 runs)
+- throughput group 8 thr A (Cedar 4.16.0): 1.384 +- 0.165 k req/s (10 runs)
+- throughput group 8 thr C+ (PNM v2): 1.408 +- 0.196 k req/s (10 runs)
+- throughput group 8 thr Cedar vs PNM-ABAC: ratio 0.982, Holm p = 1
+- throughput group 12 thr A (CPU-resident): 2.010 +- 0.194 k req/s (10 runs)
+- throughput group 12 thr A (Cedar 4.16.0): 2.011 +- 0.196 k req/s (10 runs)
+- throughput group 12 thr C+ (PNM v2): 2.220 +- 0.148 k req/s (10 runs)
+- throughput group 12 thr Cedar vs PNM-ABAC: ratio 0.906, Holm p = 0.36
+- throughput group 24 thr A (CPU-resident): 4.019 +- 0.401 k req/s (10 runs)
+- throughput group 24 thr A (Cedar 4.16.0): 3.686 +- 0.517 k req/s (10 runs)
+- throughput group 24 thr C+ (PNM v2): 3.950 +- 0.241 k req/s (10 runs)
+- throughput group 24 thr Cedar vs PNM-ABAC: ratio 0.933, Holm p = 0.95
+- metadata A (CPU-resident): host-visible 435.00 B/req, near-memory 0.00 B/req
+- metadata A (Cedar 4.16.0): host-visible 821.00 B/req, near-memory 0.00 B/req
+- metadata C+ (PNM v2): host-visible 25.00 B/req, near-memory 112.00 B/req
+- Cedar time split, 8 predicates: request build 3.055 us, authorization 3.728 us (200000 decisions)
+- Cedar time split, 16 predicates: request build 3.287 us, authorization 12.259 us (200000 decisions)
+- Cedar time split, 96 predicates: request build 3.800 us, authorization 96.673 us (200000 decisions)
