@@ -1,0 +1,61 @@
+histories,system,pair,pairs_granted,dmedian_pct,max_abs_t,classifier_acc,tokens_with_versions,tokens,tokens_differ
+8 vs 96 predicates,A (CPU-resident),0,10000,13.9320,63.710,0.6688,0,0,0
+8 vs 96 predicates,A (CPU-resident),1,10000,16.4187,86.291,0.7457,0,0,0
+8 vs 96 predicates,A (CPU-resident),2,10000,13.8668,83.057,0.7322,0,0,0
+8 vs 96 predicates,A (CPU-resident),3,10000,12.0899,84.858,0.7323,0,0,0
+8 vs 96 predicates,A (CPU-resident),4,9999,16.5323,73.976,0.7066,0,0,0
+8 vs 96 predicates,A (CPU-resident),5,10000,15.0919,83.768,0.7410,0,0,0
+8 vs 96 predicates,A (CPU-resident),6,10000,15.9561,83.867,0.7460,0,0,0
+8 vs 96 predicates,A (CPU-resident),7,10000,16.5703,98.220,0.7636,0,0,0
+8 vs 96 predicates,A (CPU-resident),8,10000,15.7261,92.031,0.7382,0,0,0
+8 vs 96 predicates,A (CPU-resident),9,10000,14.6226,57.258,0.6716,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),0,10000,961.8770,1188.192,0.9993,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),1,10000,942.1627,1441.040,0.9994,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),2,10000,954.2056,1456.609,0.9997,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),3,10000,946.0336,1433.542,0.9998,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),4,9999,948.4257,1286.945,0.9987,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),5,10000,954.5823,1423.048,0.9989,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),6,10000,955.0954,1393.981,0.9990,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),7,10000,955.1662,1400.954,0.9990,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),8,10000,944.5436,1403.216,0.9991,0,0,0
+8 vs 96 predicates,A (Cedar 4.16.0),9,10000,946.8440,1486.339,0.9989,0,0,0
+8 vs 96 predicates,C+ (PNM v2),0,10000,-0.5088,2.986,0.5082,0,32,0
+8 vs 96 predicates,C+ (PNM v2),1,10000,-0.5275,3.209,0.5121,0,32,0
+8 vs 96 predicates,C+ (PNM v2),2,10000,0.0000,1.015,0.5037,0,32,0
+8 vs 96 predicates,C+ (PNM v2),3,10000,-0.2577,3.082,0.5067,0,32,0
+8 vs 96 predicates,C+ (PNM v2),4,9999,-0.7780,4.409,0.5192,0,32,0
+8 vs 96 predicates,C+ (PNM v2),5,10000,-0.7661,3.170,0.5205,0,32,0
+8 vs 96 predicates,C+ (PNM v2),6,10000,-0.4993,2.057,0.5066,0,32,0
+8 vs 96 predicates,C+ (PNM v2),7,10000,-0.5147,4.213,0.5166,0,32,0
+8 vs 96 predicates,C+ (PNM v2),8,10000,-0.5227,2.928,0.5088,0,32,0
+8 vs 96 predicates,C+ (PNM v2),9,10000,-0.2641,2.147,0.4993,0,32,0
+identical (control),A (CPU-resident),0,10000,0.5855,2.471,0.5020,0,0,0
+identical (control),A (CPU-resident),1,10000,-0.6180,3.973,0.5115,0,0,0
+identical (control),A (CPU-resident),2,10000,-1.7386,3.731,0.5145,0,0,0
+identical (control),A (CPU-resident),3,10000,-0.5703,7.810,0.5210,0,0,0
+identical (control),A (CPU-resident),4,9999,0.5236,4.004,0.5073,0,0,0
+identical (control),A (CPU-resident),5,10000,0.6971,6.957,0.5181,0,0,0
+identical (control),A (CPU-resident),6,10000,0.6298,4.763,0.5323,0,0,0
+identical (control),A (CPU-resident),7,10000,1.3581,10.211,0.5392,0,0,0
+identical (control),A (CPU-resident),8,10000,0.6337,5.207,0.5154,0,0,0
+identical (control),A (CPU-resident),9,10000,0.7561,6.699,0.5241,0,0,0
+identical (control),A (Cedar 4.16.0),0,10000,-0.1145,0.927,0.5009,0,0,0
+identical (control),A (Cedar 4.16.0),1,10000,0.1104,1.825,0.4958,0,0,0
+identical (control),A (Cedar 4.16.0),2,10000,-0.1041,1.805,0.5053,0,0,0
+identical (control),A (Cedar 4.16.0),3,10000,-0.1133,2.091,0.4997,0,0,0
+identical (control),A (Cedar 4.16.0),4,9999,0.1020,2.006,0.5003,0,0,0
+identical (control),A (Cedar 4.16.0),5,10000,0.0000,1.864,0.4996,0,0,0
+identical (control),A (Cedar 4.16.0),6,10000,0.1170,1.146,0.5022,0,0,0
+identical (control),A (Cedar 4.16.0),7,10000,-0.2198,1.230,0.4898,0,0,0
+identical (control),A (Cedar 4.16.0),8,10000,-0.1145,1.261,0.5005,0,0,0
+identical (control),A (Cedar 4.16.0),9,10000,-0.1284,1.693,0.5021,0,0,0
+identical (control),C+ (PNM v2),0,10000,0.0000,3.421,0.5068,0,32,0
+identical (control),C+ (PNM v2),1,10000,-0.5043,2.072,0.5116,0,32,0
+identical (control),C+ (PNM v2),2,10000,-0.4966,3.343,0.5114,0,32,0
+identical (control),C+ (PNM v2),3,10000,-0.2573,2.340,0.5085,0,32,0
+identical (control),C+ (PNM v2),4,9999,0.2383,3.298,0.5037,0,32,0
+identical (control),C+ (PNM v2),5,10000,-0.2781,3.194,0.5045,0,32,0
+identical (control),C+ (PNM v2),6,10000,-0.2712,3.030,0.5040,0,32,0
+identical (control),C+ (PNM v2),7,10000,0.5381,5.473,0.5141,0,32,0
+identical (control),C+ (PNM v2),8,10000,-0.4816,2.672,0.5071,0,32,0
+identical (control),C+ (PNM v2),9,10000,0.0547,2.092,0.5063,0,32,0
