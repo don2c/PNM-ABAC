@@ -1,0 +1,7 @@
+system,clock_moves,seeds,secs,requests,releases,stale,aborts,updates,deadlocks,duplicates
+A (CPU-resident),no,3,3,13873255,8501232,3672,0,180004,0,0
+A (CPU-resident),yes,3,3,11433366,3949339,26721,0,180005,0,0
+A (Cedar 4.16.0),no,3,3,2861278,1733353,5988,0,180008,0,0
+A (Cedar 4.16.0),yes,3,3,2963474,873571,44930,0,180030,0,0
+C+ (PNM v2),no,3,3,4254376,2547996,0,27560,180003,0,0
+C+ (PNM v2),yes,3,3,4246973,1355140,0,53079,179569,0,0
