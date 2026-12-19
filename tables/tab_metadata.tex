@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Authorization metadata per request (instrumented counters with fixed record sizes, single-thread runs, 2{,}000 requests).}
+\label{tab:v2-metadata}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+System & Host-visible (B/req) & Near-memory (B/req) \\
+\midrule
+A (CPU-resident) & 435 & 0 \\
+B (TxPIM) & 25 & 104 \\
+B$^{+}$ (TxPIM, per-key) & 25 & 104 \\
+PNM-ABAC & 25 & 112 \\
+\bottomrule
+\end{tabular}}
+\end{table}

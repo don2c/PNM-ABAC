@@ -1,0 +1,20 @@
+\begin{table*}[htbp]
+\centering
+\caption{Closed-loop throughput (k requests/s, mean $\pm$ 95\% CI over 10 runs). With one \texttt{fsync} per record, every system stays at 0.4 k requests/s and is omitted. group = group commit (one fsync covers all records appended while the previous fsync ran).}
+\label{tab:v2-throughput}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Audit & System & 1 thr & 2 thr & 4 thr & 8 thr & 12 thr & 24 thr \\
+\midrule
+nosync & A (CPU-resident) & 766.0$\pm$45.5 & 1418.6$\pm$77.0 & 2525.1$\pm$47.0 & 3494.2$\pm$189.5 & 3987.8$\pm$158.5 & 3953.2$\pm$190.7 \\
+nosync & B (TxPIM) & 636.0$\pm$30.2 & 1140.1$\pm$69.2 & 2027.2$\pm$99.1 & 2633.2$\pm$193.7 & 2740.5$\pm$96.6 & 2770.8$\pm$119.8 \\
+nosync & B$^{+}$ (TxPIM, per-key) & 597.4$\pm$30.8 & 1063.9$\pm$67.1 & 1843.3$\pm$65.5 & 2614.4$\pm$171.6 & 3019.4$\pm$95.9 & 2954.7$\pm$136.6 \\
+nosync & PNM-ABAC & 283.4$\pm$15.5 & 462.8$\pm$31.2 & 806.7$\pm$33.3 & 1038.6$\pm$99.2 & 1081.4$\pm$57.9 & 1166.5$\pm$40.0 \\
+group & A (CPU-resident) & 0.4$\pm$0.1 & 0.6$\pm$0.1 & 0.9$\pm$0.1 & 1.6$\pm$0.3 & 2.4$\pm$0.1 & 4.2$\pm$0.4 \\
+group & B (TxPIM) & 0.4$\pm$0.0 & 0.4$\pm$0.0 & 0.4$\pm$0.1 & 0.4$\pm$0.1 & 0.4$\pm$0.0 & 0.4$\pm$0.0 \\
+group & B$^{+}$ (TxPIM, per-key) & 0.4$\pm$0.0 & 0.6$\pm$0.1 & 1.0$\pm$0.1 & 1.5$\pm$0.2 & 2.3$\pm$0.2 & 4.5$\pm$0.3 \\
+group & PNM-ABAC & 0.4$\pm$0.0 & 0.6$\pm$0.1 & 0.9$\pm$0.1 & 1.5$\pm$0.2 & 2.4$\pm$0.2 & 4.4$\pm$0.3 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

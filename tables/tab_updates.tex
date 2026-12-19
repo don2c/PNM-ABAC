@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Grant-path abort rate (\%) under lifecycle-update load.}
+\label{tab:v2-updates}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+System & 100/s & 1000/s & 10000/s \\
+\midrule
+B (TxPIM) & 0.0165 & 0.150 & 1.43 \\
+B$^{+}$ (TxPIM, per-key) & 0.000046 & 0.000306 & 0.00285 \\
+PNM-ABAC, store-level keys & 0.0291 & 0.285 & 2.80 \\
+PNM-ABAC & 0 & 0.000278 & 0.00365 \\
+\bottomrule
+\end{tabular}
+\end{table}

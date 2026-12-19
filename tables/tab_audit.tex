@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Audit-release correspondence after recovery. Success = terminal \textsc{release} or \textsc{redeem} record. Over-claim = success record without host delivery.}
+\label{tab:v2-audit}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+Scenario & Path, medium & Success & Exports & Over-claims \\
+\midrule
+Concurrent + dup. & fast, fsync & 10{,}000 & 10{,}000 & 0 \\
+Concurrent + dup. & fast, group & 10{,}000 & 10{,}000 & 0 \\
+Concurrent + dup. & fast, volatile & 10{,}000 & 10{,}000 & 0 \\
+Concurrent + dup. & deferred, fsync & 10{,}000 & 10{,}000 & 0 \\
+Concurrent + dup. & deferred, group & 10{,}000 & 10{,}000 & 0 \\
+Concurrent + dup. & deferred, volatile & 10{,}000 & 10{,}000 & 0 \\
+Power loss: AfterEval & fast, volatile & 170 & 170 & 0 \\
+Power loss: AfterRevalidate & fast, volatile & 170 & 170 & 0 \\
+Power loss: BeforeDeliver & fast, volatile & 175 & 170 & 5 \\
+Power loss: AfterDeliver & fast, volatile & 175 & 175 & 0 \\
+Power loss: AfterRevalidate & deferred, volatile & 170 & 170 & 0 \\
+Power loss: AfterCommit & deferred, volatile & 170 & 170 & 0 \\
+Power loss: BeforeDeliver & deferred, volatile & 175 & 170 & 5 \\
+Power loss: AfterDeliver & deferred, volatile & 175 & 175 & 0 \\
+Sync failure: fast & fast, volatile & 195 & 195 & 0 \\
+Sync failure: commit & deferred, volatile & 195 & 195 & 0 \\
+Sync failure: redeem & deferred, volatile & 195 & 195 & 0 \\
+SIGKILL & fast, fsync, 1 thr & 3{,}853 & 3{,}834 & 19 \\
+\texttt{abort()} after record & fast, fsync, 1 thr & 2{,}369 & 2{,}359 & 10 \\
+SIGKILL & fast, group, 4 thr & 8{,}170 & 8{,}131 & 39 \\
+\texttt{abort()} after record & fast, group, 4 thr & 2{,}393 & 2{,}363 & 30 \\
+\bottomrule
+\end{tabular}}
+\end{table}

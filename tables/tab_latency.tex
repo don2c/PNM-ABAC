@@ -1,0 +1,26 @@
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Single-thread request-to-release latency ($\mu$s) of granted requests.}
+\label{tab:v2-latency}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrc}
+\toprule
+Audit & System & Releases & Median & p95 & p99 & p99.9 & Run-median mean $\pm$ 95\% CI \\
+\midrule
+nosync & A (CPU-resident) & 40{,}920 & 1.41 & 2.92 & 3.35 & 19.0 & 1.5 $\pm$ 0.3 \\
+nosync & B (TxPIM) & 40{,}920 & 1.75 & 3.39 & 4.07 & 22.0 & 1.9 $\pm$ 0.4 \\
+nosync & B$^{+}$ (TxPIM, per-key) & 40{,}920 & 1.77 & 2.44 & 3.15 & 19.8 & 1.8 $\pm$ 0.1 \\
+nosync & PNM-ABAC & 40{,}920 & 3.40 & 4.75 & 6.56 & 25.7 & 3.4 $\pm$ 0.1 \\
+fsync & A (CPU-resident) & 7{,}990 & 2{,}100 & 2{,}540 & 3{,}990 & n$<$10k & 2093 $\pm$ 43 \\
+fsync & B (TxPIM) & 7{,}990 & 2{,}160 & 3{,}040 & 19{,}800 & n$<$10k & 2166 $\pm$ 46 \\
+fsync & B$^{+}$ (TxPIM, per-key) & 7{,}990 & 2{,}260 & 3{,}230 & 33{,}000 & n$<$10k & 2280 $\pm$ 80 \\
+fsync & PNM-ABAC & 7{,}990 & 2{,}160 & 2{,}770 & 18{,}700 & n$<$10k & 2157 $\pm$ 32 \\
+group & A (CPU-resident) & 7{,}990 & 2{,}120 & 2{,}780 & 33{,}100 & n$<$10k & 2115 $\pm$ 42 \\
+group & B (TxPIM) & 7{,}990 & 2{,}060 & 2{,}620 & 20{,}500 & n$<$10k & 2063 $\pm$ 15 \\
+group & B$^{+}$ (TxPIM, per-key) & 7{,}990 & 2{,}100 & 3{,}110 & 32{,}900 & n$<$10k & 2105 $\pm$ 36 \\
+group & PNM-ABAC & 7{,}990 & 2{,}180 & 2{,}990 & 32{,}900 & n$<$10k & 2182 $\pm$ 55 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\centering
+\scriptsize
+\caption{Comparison with the Cedar policy engine as decision point of A, on the same harness and workloads. Cedar matched the source interpreter on 808{,}757 evaluations. Leakage: 10 instance pairs; throughput: mean $\pm$ 95\% CI over 10 runs.}
+\label{tab:cedar}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Metric & A (model) & A (Cedar) & PNM-ABAC \\
+\midrule
+Stale releases, injected races & 120/120 & 120/120 & 0/600 \\
+Stale releases, stress with clock moves & 26{,}721 & 44{,}930 & 0 \\
+Mean $|t|$, 8 vs 96 pred. (control) & 80.7 (5.58) & 1{,}390 (1.58) & 2.92 (3.09) \\
+Median latency, no sync ($\mu$s) & 1.41 & 16.7 & 3.59 \\
+Median latency, group commit ($\mu$s) & 2{,}350 & 2{,}560 & 2{,}600 \\
+Throughput, no sync, 1 thr (k/s) & 657.3$\pm$37.9 & 52.9$\pm$4.2 & 239.3$\pm$6.6 \\
+Throughput, no sync, 24 thr (k/s) & 2276.7$\pm$263.1 & 149.7$\pm$20.9 & 633.4$\pm$75.9 \\
+Throughput, group, 24 thr (k/s) & 4.0$\pm$0.4 & 3.7$\pm$0.5 & 3.9$\pm$0.2 \\
+Host-visible metadata (B/req) & 435 & 821 & 25.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

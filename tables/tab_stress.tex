@@ -1,0 +1,30 @@
+\begin{table}[!t]
+\centering
+\scriptsize
+\caption{Randomized stress: releases and stale releases with and without clock moves (3 seeds $\times$ 3\,s, 4 request threads).}
+\label{tab:v2-stress}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcrrrrr}
+\toprule
+System & Clock moves & Requests & Releases & Stale & Aborts & Updates \\
+\midrule
+A (CPU-resident) & no & 14{,}405{,}866 & 8{,}818{,}838 & 3{,}484 & 0 & 180{,}006 \\
+A (CPU-resident) & yes & 11{,}946{,}947 & 4{,}057{,}424 & 26{,}178 & 0 & 180{,}008 \\
+B (TxPIM) & no & 6{,}804{,}399 & 3{,}872{,}649 & 8 & 272{,}898 & 180{,}005 \\
+B (TxPIM) & yes & 7{,}522{,}325 & 2{,}104{,}537 & 20{,}265 & 122{,}612 & 180{,}005 \\
+B$^{+}$ (per-key) & no & 8{,}778{,}945 & 5{,}310{,}822 & 2 & 40{,}223 & 180{,}004 \\
+B$^{+}$ (per-key) & yes & 8{,}017{,}661 & 2{,}530{,}468 & 29{,}328 & 16{,}729 & 180{,}005 \\
+PNM-ABAC fast path & no & 5{,}264{,}425 & 3{,}167{,}150 & 0 & 25{,}586 & 180{,}003 \\
+PNM-ABAC fast path & yes & 5{,}688{,}990 & 1{,}772{,}265 & 0 & 53{,}658 & 180{,}007 \\
+PNM-ABAC deferred & no & 1{,}517{,}047 & 857{,}573 & 0 & 24{,}367 & 180{,}005 \\
+PNM-ABAC deferred & yes & 3{,}732{,}779 & 495{,}408 & 0 & 77{,}905 & 180{,}004 \\
+\quad store-level keys & no & 2{,}302{,}515 & 1{,}041{,}099 & 0 & 371{,}412 & 145{,}552 \\
+\quad store-level keys & yes & 3{,}811{,}465 & 1{,}075{,}205 & 0 & 240{,}780 & 179{,}999 \\
+\quad without RDM & no & 6{,}380{,}028 & 3{,}849{,}568 & 0 & 30{,}211 & 180{,}006 \\
+\quad without RDM & yes & 5{,}986{,}620 & 2{,}000{,}545 & 0 & 56{,}716 & 180{,}006 \\
+\quad without $v_{\mathsf{CLK}}$ & no & 6{,}064{,}193 & 3{,}653{,}485 & 0 & 29{,}563 & 180{,}007 \\
+\quad without $v_{\mathsf{CLK}}$ & yes & 6{,}182{,}963 & 1{,}843{,}489 & 32{,}894 & 12{,}049 & 180{,}006 \\
+\bottomrule
+\end{tabular}}
+\end{table}
