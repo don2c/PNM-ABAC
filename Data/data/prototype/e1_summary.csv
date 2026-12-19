@@ -1,4 +1,0 @@
-suite,policies,accepted,evaluations,src_vs_microcode_mismatch,src_vs_padded_ct_mismatch,false_grants_ct,false_denials_ct
-boundary,63,63,8757,0,0,0,0
-random,2000,2000,800000,0,0,0,0
-rejection,17,0,0,0,0,0,0

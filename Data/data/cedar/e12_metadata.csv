@@ -1,4 +1,0 @@
-system,requests,releases,host_visible_B_per_req,near_memory_B_per_req,payload_B_per_release
-A (CPU-resident),2000,2000,435.00,0.00,4096
-A (Cedar 4.16.0),2000,2000,821.00,0.00,4096
-C+ (PNM v2),2000,2000,25.00,112.00,4096
